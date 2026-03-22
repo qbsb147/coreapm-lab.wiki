@@ -1,4 +1,4 @@
-## 🕵️‍♂️ Spring AOP 요청 추적/성능 로깅
+# 🕵️‍♂️ Spring AOP 요청 추적/성능 로깅
 ### 🔍 개요
 이 섹션에서는 Spring Boot 기반에서 AOP(관점 지향 프로그래밍)를 활용해 요청별 실행 시간과 예외를 추적하는 코드를 정리합니다.  
 Spring AOP는 횡단 관심사(cross‑cutting concern)를 메서드 실행 전후로 분리하여 적용할 수 있는 기술입니다.
