@@ -23,7 +23,7 @@
 <details>
   <summary><h2>💻 학습 & 구현 경험</h2></summary>
   <ul>
-    <li><h3>🕵️‍♂️ <a href="Code#Spring-AOP">Spring AOP 요청 추적/성능 로깅</a></h3></li>
+    <li><h3>🕵️‍♂️ <a href="Code#Spring-AOP">Spring AOP 추적/로깅</a></h3></li>
   </ul>
 </details>
 
