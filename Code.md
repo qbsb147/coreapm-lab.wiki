@@ -29,7 +29,7 @@ public class RequestContext {
 서비스/레포지토리 메서드 진입/종료 시점에 execution time을 측정합니다.
 깊이 기반 들여쓰기 로그를 남기고, 1초 이상 걸리는 호출을 표시합니다.
 
-## ContextHolder 기본값 입력, logs에 각 메서드 실행 전후 성능 측정 내용 추가  
+## ContextHolder에 값 입력, logs에 각 메서드 실행 전후 성능 측정 내용 추가  
 ```java
 @Aspect
 @Component
