@@ -24,6 +24,7 @@
   <summary><h2>💻 학습 & 구현 경험</h2></summary>
   <ul>
     <li><h3>🕵️‍♂️ <a href="Code#Spring-AOP">Spring AOP 추적/로깅</a></h3></li>
+    <li><h3>📊 <a href="Code#Metrics-Collector">Metrics 수집</a></h3></li>
   </ul>
 </details>
 
