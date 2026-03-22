@@ -1,12 +1,12 @@
 # 🖥 APM 프로젝트 Wiki
 <details>
-<summary> > ## 🏗 아키텍처</summary>
+<summary> ## 🏗 아키텍처</summary>
   * ### 📐 [전체 구조](Architecture)
   * ### 🧵 [ThreadLocal TraceId 관리](Architecture#threadlocal-traceid)
   * ### ⚡ [AOP PerformanceAspect](Architecture#aop-performanceaspect)
 </details>
 <details>
-<summary> > ## 🛠 구현 단계</summary>
+<summary> ## 🛠 구현 단계</summary>
   * ### 🧵 [TraceId 관리](Implementation#traceid-관리)
   * ### ⚡ [PerformanceAspect 구현](Implementation#performanceaspect-구현)
   * ### 📊 [메트릭 수집 및 로깅](Implementation#메트릭-수집-및-로깅)
