@@ -1,6 +1,4 @@
 # APM 프로젝트 Wiki
-
-* [메인 화면](Home)
 * 아키텍처
   * [전체 구조](Architecture)
   * [ThreadLocal TraceId 관리](Architecture#threadlocal-traceid)
