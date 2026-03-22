@@ -26,7 +26,7 @@ public class RequestContext {
 ```
 
 ## 📈 PerformanceAspect @Around AOP - 메서드 실행 성능/예외 추적
-서비스/레포지토리 메서드 진입/종료 시점에 execution time을 측정합니다.
+서비스/레포지토리 메서드 진입/종료 시점에 execution time을 측정합니다.  
 깊이 기반 들여쓰기 로그를 남기고, 1초 이상 걸리는 호출을 표시합니다.
 
 ### ContextHolder에 값 입력, logs에 각 메서드 실행 전후 성능 측정 내용 추가  
@@ -61,7 +61,7 @@ public class PerformanceAspect {
 }
 ```
 ## 📜 HTTP Filter로 통합 로그 출력
-요청 시작 시 trace context 설정, 요청 종료 시 전체 로그 출력/정리합니다.
+요청 시작 시 trace context 설정, 요청 종료 시 전체 로그 출력/정리합니다.  
 예외 발생 시 컨텍스트에 오류 정보를 기록합니다.
 ### ContextHolder 객체를 꺼내서 내용을 확인, 로그로 출력
 ```java
