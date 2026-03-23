@@ -138,11 +138,11 @@ MetricsService 내에서 currentRequests 관련 함수들을 정의해두고
 곧바로 `/actuator/prometheus`를 확인해보았다.
 
 ### Counter의 내용
-'api_call_count_total{endpoint="TestController.asyncTest()"} 3.0'
+`api_call_count_total{endpoint="TestController.asyncTest()"} 3.0`
 
 ### Timer의 내용
-'api_response_time_seconds_count{endpoint="TestController.asyncTest()"} 3'
-'api_response_time_seconds_sum{endpoint="TestController.asyncTest()"} 0.002'
+`api_response_time_seconds_count{endpoint="TestController.asyncTest()"} 3`
+`api_response_time_seconds_sum{endpoint="TestController.asyncTest()"} 0.002`
 
 ### Gauge의 내용
 `# HELP api_current_requests 현재 처리 중인 API 요청 수`
