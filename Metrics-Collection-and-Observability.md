@@ -53,7 +53,9 @@ register 내에 PrometheusMeterRegistry(meterRegistry)를 넣어줌으로써 Pro
 그리고 record를 통해서 밀리초 단위로 나타낸다는 것을 정의한다.
 
 ### Counter
-'meterRegistry.counter("api.call.count", "endpoint", endpoint);'  
+```java
+meterRegistry.counter("api.call.count", "endpoint", endpoint);
+```
 매트릭 이름은 첫번째 인자로 들어가고 tags에 들어갈 값에 "endpoint"에 endpoint를 넣으면 endpoint 단위로 카운터가 증가하게 된다.
   
 ### Gauge
