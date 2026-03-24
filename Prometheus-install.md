@@ -25,5 +25,7 @@ scrape_configs:
         labels:
           app: "prometheus"
 ```
-윗부분을 찾아서 위처럼 jop_name를 설정해주고 metrics_path를 우리가 [📊 매트릭 수집 및 관측성 구축](https://github.com/qbsb147/coreapm-lab/wiki/Metrics-Collection-and-Observability)에서 결과값을 확인했던 주소값 `/actuator/prometheus`를 입력해준다. 그리고 targets를 `localhost:8080`로 설정해주면 된다.
+윗부분을 찾아서 위처럼 jop_name를 설정해주고 metrics_path를 우리가   
+[📊 매트릭 수집 및 관측성 구축](https://github.com/qbsb147/coreapm-lab/wiki/Metrics-Collection-and-Observability)에서 결과값을 확인했던 주소값 `/actuator/prometheus`를 입력해준다.   
+그리고 targets를 `localhost:8080`로 설정해주면 된다.
 
