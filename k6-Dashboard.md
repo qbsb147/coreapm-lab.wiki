@@ -113,7 +113,7 @@ export default function () {
 - sleep(1) : 사용자 요청 간의 시간 간격
 
 ## 🧩Service
-# service에서 요청마다의 응답시간 및 응답값을 다르게 해서 보내는 걸 구현해준다.
+### service에서 요청마다의 응답시간 및 응답값을 다르게 해서 보내는 걸 구현해준다.
 ```javascript
     @Async
     public CompletableFuture<String> asyncTask(String type){
@@ -138,7 +138,7 @@ export default function () {
 ```
 
 ## 🎮 Controller
-# 비동기의 반환값이 들어올 때 값을 반환하도록 한다.
+### 비동기의 반환값이 들어올 때 값을 반환하도록 한다.
 - 기존 코드
 ```javascript
     @GetMapping("/async")
