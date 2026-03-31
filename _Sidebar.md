@@ -13,7 +13,8 @@
     <li><h3>🕵️‍♂️ <a href="Spring-AOP">Spring AOP 추적/로깅</a></h3></li>
     <li><h3>📊 <a href="Metrics-Collector">Metrics 수집</a></h3></li>
     <li><h3>🧵 <a href="Asynchronous-Context-Propagation">비동기 전파 안정화</a></h3></li>
-    <li><h3>📊 <a href="Metrics-Collection-and-Observability">메트릭 수집 및 관측성 구축</a></h3></li>
+    <li><h3>🔍 <a href="Metrics-Collection-and-Observability">메트릭 수집 및 관측성 구축</a></h3></li>
     <li><h3>📈 <a href="Grafana-Observability">그라파나 프로메테우스 연동 후 관측</a></h3></li>
+    <li><h3>🧪 <a href="k6-Dashboard">k6 부하 테스트 및 대시보드 고도화</a></h3></li>
   </ul>
 </details>
