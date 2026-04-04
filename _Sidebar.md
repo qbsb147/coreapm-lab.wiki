@@ -5,7 +5,6 @@
   <ul>
     <li><h3>🗄 <a href="Prometheus-install">Prometheus 설치 및 설정</a></h3></li>
     <li><h3>📊 <a href="Grafana-install">Grafana 설치 및 구성</a></h3></li>
-    <li><h3>📊 <a href="Docker-setting">Docker 구</a></h3></li>
   </ul>
 </details>
 <details>
