@@ -1,7 +1,5 @@
 # 🐳 Docker Overview 🧠
 
-## ▶️ [YouTube 참고 영상](https://www.youtube.com/watch?v=IqnAiM1A0d8&list=PLlTylS8uB2fDLJRJCXqUowsOViG-ZKnWy&index=17)
-
 ## 🐳 Docker란?
 - **컨테이너 단위로 애플리케이션 패키징 및 실행 플랫폼**
 - 실행 환경(OS, 라이브러리 등)을 함께 포함 → 환경 차이 문제 해결
