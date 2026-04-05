@@ -82,10 +82,36 @@
 
 ---
 
-## 🔹 핵심 요약
+# 🛳 Docker Image & Container Transfer Guide
 
-- 🖼 **Image → build**  
-- 🏃 **Container → run / exec / stop / rm**  
-- 🧩 **Compose → 여러 서비스 관리**  
-- 💾 **Volume → 데이터 유지**  
-- 🌐 **Network → 컨테이너 간 통신**  
+> Docker 이미지와 컨테이너를 파일로 내보내고 가져오는 명령어 정리
+
+## 1️⃣ 이미지 단위 이동: `save` / `load`
+
+| 명령어 | 용도 | 설명 | 예시 |
+|--------|------|------|------|
+| `docker save <image> -o <file>` | 이미지 내보내기 | 로컬 이미지를 tar 파일로 저장 | `docker save myapp -o myapp.tar` |
+| `docker load -i <file>` | 이미지 가져오기 | tar 파일에서 로컬 이미지로 복원 | `docker load -i myapp.tar` |
+
+**💡 요약**  
+- 이미지 단위 이동, 원본 이미지 정보 보존  
+- 배포, 백업, 다른 환경으로 이전 시 유용
+
+## 2️⃣ 컨테이너 단위 이동: `export` / `import`
+
+| 명령어 | 용도 | 설명 | 예시 |
+|--------|------|------|------|
+| `docker export <container> -o <file>` | 컨테이너 내보내기 | 실행 중 또는 종료된 컨테이너를 tar 파일로 내보냄 | `docker export web -o web.tar` |
+| `docker import <file>` | 컨테이너 가져오기 | export한 컨테이너 파일을 이미지로 변환 | `docker import web.tar webimage` |
+
+**💡 요약**  
+- 컨테이너 단위 이동, 실행 상태 일부 포함 가능  
+- 원본 컨테이너 메타 정보(환경 변수, 볼륨 연결 등)는 일부 손실 가능  
+
+## 🔹 핵심 차이
+
+| 구분 | save/load | export/import |
+|------|-----------|---------------|
+| 대상 | 이미지(Image) | 컨테이너(Container) |
+| 보존 | 원본 이미지 그대로 | 컨테이너 상태 일부만 포함 |
+| 사용 용도 | 배포, 백업 | 상태 이전, 간단한 이미지 생성 |
