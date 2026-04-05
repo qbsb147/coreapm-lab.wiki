@@ -25,8 +25,8 @@
   </ul>
 </details>
 <details>
-  <summary><h2> 개념 정리</h2></summary>
+  <summary><h2>📚 개념 정리</h2></summary>
   <ul>
-    <li><h3>📚 <a href="Docker-">도커 이해</a></h3></li>
+    <li><h3>🐳 <a href="Docker-overview">도커 개요</a></h3></li>
   </ul>
 </details>
