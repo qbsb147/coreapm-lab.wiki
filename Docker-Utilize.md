@@ -1,3 +1,5 @@
+## 🚀 Docker 소개
+
 Docker는 애플리케이션과 환경을 어디서나 동일하게, 가볍고 빠르게 실행 · 배포를 하기 위해 사용한다.  
 그렇기 때문에 서버 구축 · 운영에서 쓰기에 용이하다.  
 
@@ -16,6 +18,8 @@ VM은 CPU, 메모리, 저장장치를 논리적으로 분리해 사용하므로 
 
 그럼 우리는 prometheus와 grafana의 이미지를 가져오고 각각 컨테이너에 담아보자.
 
+## 🐳 Docker 이미지 다운로드
+
 ```bash
 docker pull prom/prometheus:latest
 docker pull grafana/grafana:latest
@@ -31,6 +35,8 @@ cmd를 실행하고 이런 식으로 이미지를 받을 수도 있지만
 `PS C:> docker run -d -p 8080:8080 --name prome prom/prometheus`  
 `docker run -d -p <host>:<container> --name <name> <image>`  
 이렇게 run를 실행하면 해당 컨테이너를 실행할 수 있지만 사실 compose를 사용한다면 이는 불필요하다
+
+## 📝 Docker Compose 설정
 
 우리는 Compose를 사용해 이들을 하나의 서비스에 담아서 한 번에 실행시킬 수 있도록 만들자  
 
@@ -94,6 +100,7 @@ services:
 `./prometheus.yml:/etc/prometheus/prometheus.yml` 자체의 의미는 호스트(내 PC)의 파일을 컨테이너 내부 경로 `/etc/prometheus/prometheus.yml`안 위치에 마운트해서 사용한다는 걸 의미한다.  
 이제 볼륨의 주인인 prometheus.yml의 내용을 살펴보자, 이는 prometheus의 설정 내용이 담겨있다.  
 
+###📄 prometheus.yml 설정
 ```yml
 global:
   scrape_interval: 5s
@@ -117,3 +124,25 @@ metrics_path: '/actuator/prometheus'
 ```yml
 static_configs:
   - targets: ['host.docker.internal:8080']
+```
+이는 실제 수집 대상 호스트와 포트이다.  
+host.docker.internal는 Docker 컨테이너에서 호스트 PC를 가리키는 것이다.
+보통 컨테이너에서 호스트PC를 가리킬 때는 `host.docker.internal`를 주로 사용하지만, 이를 스프링 컨테이너의 이름으로 값을 대체할 수도 있다.  
+
+이렇게 다 완성됐으면  
+<img width="550" height="526" alt="image" src="https://github.com/user-attachments/assets/4b769d9f-89dd-4a58-83b3-8a885fe8a7ba" />  
+services 옆에 있는 실행 버튼을 눌러서 해당 서비스를 실행시킬 수 있다 그러면  
+<img width="931" height="167" alt="image" src="https://github.com/user-attachments/assets/06009e10-a450-4420-8252-bbc978575c26" />  
+이렇게 서비스가 생겨 2개의 컨테이너를 실행한다.  
+
+근데 사실 이렇게 불편하게 DockerDesktop 창과 인텔리제이 창을 왔다갔다하면서 실행시키고 끄고를 해서 불편하게 작업할 필요가 없다.  
+
+<img width="902" height="335" alt="image" src="https://github.com/user-attachments/assets/780444fb-454d-4fa2-8d27-bb0aaa2c7329" />  
+
+이렇게 인텔리제이 서비스 자체를 활용해서 도커 서비스를 실행할 수 있기 때문이다.  
+<img width="239" height="408" alt="image" src="https://github.com/user-attachments/assets/5ceb4e00-6fc4-4e00-aab6-65442e5176f0" />   
+이를 통해 우리가 설정했던 내용들을 확인할 수 있다.  
+
+이제 도커를 통해 우리는 불편하게 로컬에서 prometheus를 실행해줄 필요도 없이 간단하게 2개의 플랫폼을 실행시키는 환경을 구축해주었다.  
+
+이제 인텔리제이 하나로 프로젝트를 진행하면서 각 플랫폼을 같이 실행시켜주며 작업을 해보자
