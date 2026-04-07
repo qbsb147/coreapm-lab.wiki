@@ -4,7 +4,7 @@
 
 ---
 
-## ▶️ [YouTube 참고 영상](https://www.youtube.com/watch?v=IqnAiM1A0d8&list=PLlTylS8uB2fDLJRJCXqUowsOViG-ZKnWy&index=17)
+## ▶️ [YouTube 강의 영상](https://www.youtube.com/watch?v=IqnAiM1A0d8&list=PLlTylS8uB2fDLJRJCXqUowsOViG-ZKnWy&index=17)
 
 
 ## 🖼 이미지 관련 명령어
