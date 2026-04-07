@@ -100,7 +100,8 @@ services:
 `./prometheus.yml:/etc/prometheus/prometheus.yml` 자체의 의미는 호스트(내 PC)의 파일을 컨테이너 내부 경로 `/etc/prometheus/prometheus.yml`안 위치에 마운트해서 사용한다는 걸 의미한다.  
 이제 볼륨의 주인인 prometheus.yml의 내용을 살펴보자, 이는 prometheus의 설정 내용이 담겨있다.  
 
-###📄 prometheus.yml 설정
+### 📄 prometheus.yml 설정
+
 ```yml
 global:
   scrape_interval: 5s
@@ -128,6 +129,8 @@ static_configs:
 이는 실제 수집 대상 호스트와 포트이다.  
 host.docker.internal는 Docker 컨테이너에서 호스트 PC를 가리키는 것이다.
 보통 컨테이너에서 호스트PC를 가리킬 때는 `host.docker.internal`를 주로 사용하지만, 이를 스프링 컨테이너의 이름으로 값을 대체할 수도 있다.  
+
+## ▶️ Docker Desktop / IntelliJ 실행
 
 이렇게 다 완성됐으면  
 <img width="550" height="526" alt="image" src="https://github.com/user-attachments/assets/4b769d9f-89dd-4a58-83b3-8a885fe8a7ba" />  
