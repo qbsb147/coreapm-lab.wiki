@@ -2,7 +2,7 @@
 
 ElasticSearch는 대량의 텍스트 데이터를 빠르게 검색하고 분석하기 위해 설계된 분산형 검색 엔진으로써 기존 SQL에서 검색할 때의 불편함을 탈피한 DataBase이다.  
 > Elasticsearch는 오픈 소스 분산, RESTful 검색 및 분석 엔진, 확장 가능한 데이터 저장소 및 벡터 데이터베이스이다.
-> - Elasticsearch 공식 홈페이지 -
+>   - Elasticsearch 공식 홈페이지 -
 
 문서를 JSON 형태로 저장하고, 역인덱스를 통해 특정 단어나 필드 기반 검색을 빠르게 수행할 수가 있다.  
 
