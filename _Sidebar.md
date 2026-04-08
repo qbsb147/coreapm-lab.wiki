@@ -26,8 +26,8 @@
       <details>
         <summary><h3>🐳 <a href="Docker-Guide">도커 가이드</a></h3></summary>
         <ul>
-          <li>🚀 <a href="Docker-Compose-Guide">Docker Compose Guide</a></li>
-          <li>🗄️ <a href="Docker-Compose-Redis">Docker Compose Redis</a></li>
+          <li><h3>🚀 <a href="Docker-Compose-Guide">Docker Compose Guide</a></h3></li>
+          <li><h3>🗄️ <a href="Docker-Compose-Redis">Docker Compose Redis</a></h3></li>
         </ul>
       </details>
     </li>
@@ -35,8 +35,8 @@
       <details>
         <summary><h3>🔍 <a href="ElasticSearch-Guide">Elastic Search 가이드</a></h3></summary>
         <ul>
-          <li>🚀 <a href="ElasticSearch-Docker-Compose">Elastic Docker Compose</a></li>
-          <li>🪄 <a href="Analyzer-Custom">Analyzer Custom</a></li>
+          <li><h3>🚀 <a href="ElasticSearch-Docker-Compose">Elastic Docker Compose</a></h3></li>
+          <li><h3>🪄 <a href="Analyzer-Custom">Analyzer Custom</a></h3></li>
         </ul>
       </details>
     </li>
