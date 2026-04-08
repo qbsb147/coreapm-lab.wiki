@@ -49,13 +49,13 @@ ElasticSearch는 대량의 텍스트 데이터를 빠르게 검색하고 분석�
 ## ⭐ 관련도 점수
 검색을 했을 때 관련도 점수가 높은 순으로 검색 정보가 나타나는데 그 기준은 다음과 같다.
 
-1. TF(Term Frequency, 단어 빈도)
+### 1. TF(Term Frequency, 단어 빈도)
 문서 내에 검색어가 얼마나 자주 등장하는지 보는 기준이다.
 
-2. IDF(Inverse Document Frequency, 역문서 빈도)
+### 2. IDF(Inverse Document Frequency, 역문서 빈도)
 특정 단어가 전체 문서에서 얼마나 희귀한지 평가한다.
 
-3. Field Length / Normalization (문서 길이 보정)
+### 3. Field Length / Normalization (문서 길이 보정)
 문서 길이가 길수록 단어가 여러 번 등장할 가능성이 높기 때문에 점수를 보정한다.  
 긴 문서라고 해서 무조건 점수가 높아지지 않도록, 문서 길이에 따라 TF 점수를 정규화해준다.  
 
