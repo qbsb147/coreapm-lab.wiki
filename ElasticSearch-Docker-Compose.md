@@ -88,7 +88,7 @@ volumes를 통해 데이터를 컨테이너 밖(볼륨)에 저장하도록 해�
 ```
 마지막으로 이에 대해 설명하겠다.  
 context에서 . 는 현재 project 폴더 전체를 가르키며  
-Dockerfile이나 소스 코드, 설정 파일 같은 것들ㅇ르 context 안에서만 접근 가능하다.  
+Dockerfile이나 소스 코드, 설정 파일 같은 것들을 context 안에서만 접근 가능하다.  
 
 ## 📝 Dockerfile
 
