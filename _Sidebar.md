@@ -20,24 +20,24 @@
   </ul>
 </details>
 <details>
-  <summary><h2>🧭 활용 가이드</h2></summary>
+  <summary>🧭 활용 가이드</summary>
   <ul>
 
     <li>
       <details>
-        <summary><h3>🐳 <a href="Docker-Guide">도커 가이드</a></h3></summary>
+        <summary>🐳 도커 가이드</summary>
         <ul>
-          <li><h3>🚀 <a href="Docker-Compose-Guide">Docker Compose Guide</a></h3></li>
-          <li><h3>🗄️ <a href="Docker-Compose-Redis">Docker Compose Redis</a></h3></li>
+          <li>🚀 <a href="Docker-Compose-Guide">Docker Compose Guide</a></li>
+          <li>🗄️ <a href="Docker-Compose-Redis">Docker Compose Redis</a></li>
         </ul>
       </details>
     </li>
 
     <li>
       <details>
-        <summary><h3>🔍 <a href="ElasticSearch-Guide">Elastic Search 가이드</a></h3></summary>
+        <summary>🔍 Elastic Search 가이드</summary>
         <ul>
-          <li><h3>🧪 예시 추가 예정</h3></li>
+          <li>🧪 예시 추가 예정</li>
         </ul>
       </details>
     </li>
