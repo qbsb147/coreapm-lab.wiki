@@ -35,7 +35,7 @@
       <details>
         <summary><h3>🔍 <a href="ElasticSearch-Guide">Elastic Search 가이드</a></h3></summary>
         <ul>
-          <li>🧪 예시 추가 예정</li>
+          <li>🚀 <a href="ElasticSearch-Docker-Compose">Elastic Docker Compose</a></li>
         </ul>
       </details>
     </li>
