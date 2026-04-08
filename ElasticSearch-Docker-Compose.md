@@ -40,7 +40,7 @@ networks:
 여기서 우리는 service만 살펴볼 것이다.  
 일단 kibana 부터 살펴보자  
 
-## 🟢 Kibana 서비스
+## 🖥️ Kibana 서비스
 
 ```yml
   kibana:
@@ -56,7 +56,7 @@ kibana의 컨테이너 이름을 지어주고 있고 공식 image를 받아오�
 ELASTICSEARCH_HOSTS는 변수 이름이며 9200 포트를 할당하고 있다. 이는 kibana가 요청을 보낼 주소를 알려주는 역할을 한다.  
 
 
-## 🔵 Elasticsearch 서비스
+## 🔍 Elasticsearch 서비스
 
 ```yml
   elasticsearch:
