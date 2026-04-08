@@ -1,3 +1,4 @@
+## ▶️ [YouTube 참고 영상](https://www.youtube.com/watch?v=0r0-R8NhINs)
 ## 🔍 ElasticSearch 소개
 
 ElasticSearch는 대량의 텍스트 데이터를 빠르게 검색하고 분석하기 위해 설계된 분산형 검색 엔진으로써 기존 SQL에서 검색할 때의 불편함을 탈피한 DataBase이다.  
