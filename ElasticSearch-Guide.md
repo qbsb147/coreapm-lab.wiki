@@ -3,6 +3,7 @@
 > Elasticsearch를 이해하기 위해서는 우리에게 이미 익숙한 MySql 용어로 비교하는 것이 이해하기에 용이하다.  
 > 이를 통해 직접 쿼리를 작성하는 기본 능력을 갖춰보자
 
+## ▶️ [YouTube 강의 영상](https://www.youtube.com/watch?v=VXr1MT2Cjmk&list=PLtUgHNmvcs6r7MnYw3EbVF5hdhaCqSTmv&index=1)
 ---
 
 ## 📦 Index
