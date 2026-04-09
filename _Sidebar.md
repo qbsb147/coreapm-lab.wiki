@@ -40,6 +40,14 @@
         </ul>
       </details>
     </li>
+    <li>
+      <details>
+        <summary><h3>🔍 <a href="kibana-Guide">kibana 가이드</a></h3></summary>
+        <ul>
+          <li><h3>😢 <a href="Nodata">빈공간</a></h3></li>
+        </ul>
+      </details>
+    </li>
   </ul>
 </details>
 <details>
