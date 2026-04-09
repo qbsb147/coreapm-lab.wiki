@@ -116,10 +116,18 @@ Oops!! 아무 것도 안 보인다, 이 빈 공간을 우리를 무력하게 만
 
 <img width="946" height="814" alt="image" src="https://github.com/user-attachments/assets/28730627-e833-4556-94f6-71a84c505866" />  
 
-이처럼 화면이 나오는데 아까처럼 필드들을 올리면 dashboard가 나타나기도 하는데 그것보단,  
+이처럼 화면이 나오는데 아까처럼 필드들이 위에서 보인다. 그런데 여기서 밑에를 보면
 <img width="965" height="168" alt="image" src="https://github.com/user-attachments/assets/a0808ff0-17d0-4bd7-9563-d6060963387d" />  
 
-이렇게 하단에서 수평축과 수직축을 직접 선택하는 걸 추천한다.  
+이렇게 하단에서 뭔가 선택하는 것이 나타나는데 여기서 대시보드의 수직축과 수평축을 선택할 수 있다.  
+
+수평축과 수직축 설정을 마치면  
+
+<img width="817" height="386" alt="image" src="https://github.com/user-attachments/assets/cfdcdb92-94d2-4dce-9a1f-c4b12b0668e4" />  
+
+이와 같은 그래프를 확인할 수 있는데  
+해당 그래프에 대한 이야기는 `학습 & 구현 경험`에서 다루도록 하겠다.  
+
 
 
 
