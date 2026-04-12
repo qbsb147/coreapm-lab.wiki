@@ -24,7 +24,7 @@
 
 ## 📦 Cgroup(Control Group) Metrics (컨테이너 기준 성능)
 
-👉 cgroup = Linux 기반 컨테이너 자원 제한 시스템
+👉 cgroup = Linux 기반 컨테이너(도커의 컨테이너와 비슷한 개념) 자원 제한 시스템
 
 * system.process.cgroup.memory.mem.limit.bytes : (bytes) 컨테이너 메모리 제한값
 * system.process.cgroup.memory.mem.usage.bytes : (bytes) 컨테이너 현재 메모리 사용량
