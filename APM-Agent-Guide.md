@@ -22,7 +22,7 @@
 
 * system.process.memory.size : (bytes) 해당 프로세스가 사용하는 총 가상 메모리
 
-## 📦 Cgroup Metrics (컨테이너 기준 성능)
+## 📦 Cgroup(Control Group) Metrics (컨테이너 기준 성능)
 
 👉 cgroup = Linux 기반 컨테이너 자원 제한 시스템
 
