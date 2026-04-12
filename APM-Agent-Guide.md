@@ -131,7 +131,7 @@
 * span.type : span 종류 (db, app, template 등)
 * span.subtype : 세부 타입 (mysql 등)
 
-### 에이전트를 지표 수집 용도로만 수집하기 
+### ⚙️에이전트를 지표 수집 용도로만 수집하기 
 
 경우에 따라 에이전트를 사용하여 Java 코드 추적 없이 메트릭만 수집하고 전송하려는 경우가 있습니다. 이러한 경우 [instrument](https://www.elastic.co/docs/reference/apm/agents/java/config-core#config-instrument)구성 옵션을 false로 설정하면 됩니다. 이렇게 하면 에이전트가 애플리케이션에 미치는 영향을 최소화하면서도 메트릭을 수집하여 APM 서버로 전송합니다.  
 
@@ -141,24 +141,26 @@ Elastic APM Java 에이전트를 사용하면 널리 사용되는 메트릭 수�
 
 Micrometer에 등록된 메트릭은 MeterRegistry메모리에 집계되어 매분 보고됩니다 . 서비스 메타데이터와 타임스탬프를 기반으로 메트릭을 트레이스와 연관시킬 수 있습니다. 장점은 메트릭이 [샘플링 속도](https://www.elastic.co/docs/reference/apm/agents/java/config-core#config-transaction-sample-rate)[metrics_interval](https://www.elastic.co/docs/reference/apm/agents/java/config-reporter#config-metrics-interval) 의 영향을 받지 않고 일반적으로 더 적은 공간을 차지한다는 것입니다. 이는 모든 이벤트가 개별적으로 저장되지 않기 때문입니다.  
 
-### 한계
+### ⚠️ 한계
 
 metrics 추적은 특정 transaction의 값을 추적할 수 없다는 한계가 있습니다. 예를 들어 cpu가 느려지는 것을 확인할 순 있지만 어떤 요청에 의해 느려진 것인지 알 수가 없다는 겁니다.
 
-### 규칙 
+### 📌 규칙 
 - Micrometer의 metric 이름에서 .은 매핑 충돌 방지를 위해 _로 대체, 예 > dedot_custom_metrics
 - histograms은 [DistributionSummary](https://www.javadoc.io/doc/io.micrometer/micrometer-core/latest/io/micrometer/core/instrument/DistributionSummary.md), [Timer](https://www.javadoc.io/doc/io.micrometer/micrometer-core/latest/io/micrometer/core/instrument/Timer.md), and [LongTaskTimer](https://www.javadoc.io/doc/io.micrometer/micrometer-core/latest/io/micrometer/core/instrument/LongTaskTimer.md) {각각 값 자체 측정, 시간 측정, 오래 걸리는 작업)은 히스토그램 매트릭을 세 가지 파생 메트릭으로 변환하여 지원됩니다. 예를 들어 DistributionSummary.builder("order").register(...).record(orderPrice)는 3가지 메트릭을 만듭니다. order.sum, order.count, order.histogram로 만듭니다.  
 
 각 버킷들을 위한 values 배열과 각 버킷에 있는 샘플 갯수를 위한 counts 배열을 가집니다.  
 
-여러 개의 MeterRegistry를 사용할 때, metrics는 meter id를 기준으로 중복된 데이터가 제거된다. 복합 meter registries가 여러 meter registry의 충돌이 일어날 때 경고 메세지가 표시됩니다.   
+### 🔁 여러 개의 MeterRegistry를 사용할 때
+metrics는 meter id를 기준으로 중복된 데이터가 제거된다. 복합 meter registries가 여러 meter registry의 충돌이 일어날 때 경고 메세지가 표시됩니다.   
 
-CountingMode.CUMULATIVE를 사용할 때 TSVB의 "긍정 비율"  집계를 사용하여 카운터를 비율로 변환할 수 있습니다. 하지만 time series를 고유하게 식별하는 차원 조합으로 그룹화해야 한다는 점을 기억해야합니다. host.name과 service.name 의 조합 혹은 kubernetes.pod.id의 조합일 수 있습니다.  
+### 📈 CountingMode.CUMULATIVE를 사용할 때 
+TSVB의 "긍정 비율"  집계를 사용하여 카운터를 비율로 변환할 수 있습니다. 하지만 time series를 고유하게 식별하는 차원 조합으로 그룹화해야 한다는 점을 기억해야합니다. host.name과 service.name 의 조합 혹은 kubernetes.pod.id의 조합일 수 있습니다.  
 
-### 기존 Micrometer setup을 활용하여 시작
+### 🚀기존 Micrometer setup을 활용하여 시작
 
 agent를 연결하면 완료됩니다. agent는 모든 MeterRegistry instance를 자동으로 감지하고 모든 metric을 APM 서버로 보고합니다.  
 애플리케이션이 이미 시작된 후 에이전트를 연결하는 경우, agent는 해당 인스턴스의 공개 method를 호출할 때 MeterRegistry를 감지합니다.  
 하나의 CompoundMeterRegistry 내에서 여러 registry를 사용하는 경우, agent는 metrics 보고를 한 번 합니다.  
 
-Micrometer data 검증으로 이어집니다.
+🔍Micrometer data 검증으로 이어집니다.
