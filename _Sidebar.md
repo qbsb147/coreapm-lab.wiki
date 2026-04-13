@@ -52,7 +52,8 @@
       <details>
         <summary><h3>📡 <a href="APM-Agent-Guide">APM Agent 가이드</a></h3></summary>
         <ul>
-          <li><h3>😢 <a href="Nodata">빈공간</a></h3></li>
+          <li><h3>🎛️ <a href="APM-Metrics">Metrics 가이드</a></h3></li>
+          <li><h3>🛣️ <a href="APM-Tracing">Tracing 가이드</a></h3></li>
         </ul>
       </details>
     </li>
