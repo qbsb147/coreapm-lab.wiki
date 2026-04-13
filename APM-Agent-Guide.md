@@ -163,4 +163,166 @@ agent를 연결하면 완료됩니다. agent는 모든 MeterRegistry instance를
 애플리케이션이 이미 시작된 후 에이전트를 연결하는 경우, agent는 해당 인스턴스의 공개 method를 호출할 때 MeterRegistry를 감지합니다.  
 하나의 CompoundMeterRegistry 내에서 여러 registry를 사용하는 경우, agent는 metrics 보고를 한 번 합니다.  
 
-🔍Micrometer data 검증으로 이어집니다.
+TSVB(시계열 데이터 시각화 도구)는 마이크로미터 메트릭에 권장되는 시각화 방식입니다.
+- Sum : 비즈니스 지표에 유용합니다.
+- Avarage : 일반적으로 성능 관련 지표에 사용됩니다.
+
+일반적으로 metric은 Micrometer 레이블이나 APM agent가 이미 수집한 속성을 기준으로 그룹화됩니다.
+
+## Spring Boot에서 micrometer 사용하기
+
+```gradle
+<dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-core</artifactId>
+    <version>${micrometer.version}</version>
+</dependency>
+```
+
+Micrometer 만들기 `MeterRegistry`  
+```java
+MeterRegistry registry = new SimpleMeterRegistry(new SimpleConfig() {
+
+        @Override
+        public CountingMode mode() {
+            // to report the delta since the last report
+            // this makes building dashbaords a bit easier
+            return CountingMode.STEP;
+        }
+
+        @Override
+        public Duration step() {
+            // the duration should match metrics_interval, which defaults to 30s
+            return Duration.ofSeconds(30);
+        }
+
+        @Override
+        public String get(String key) {
+            return null;
+        }
+    }, Clock.SYSTEM);
+```
+
+mode()
+- CountingMode.STEP : 주기마다 증가량 기록
+- CountingMode.CUMULATIVE : 계속 누적
+
+step()
+- Duration.ofSeconds(30) : 30초마다 집계 초기화
+
+get() : 사용 X, 설정값 조회용   
+
+Clock.SYSTEM : 시스템 시간 기준으로 측정
+
+Spring Boot를 시작하는 가장 쉬운 방법은 Spring Boot Actuator에 대한 의존성을 추가하는 것입니다.
+
+```properties
+management.metrics.export.simple.enabled=true
+management.metrics.export.simple.step=30s
+management.metrics.export.simple.mode=STEP
+```
+
+이 섹션 리스트는 모두 지우너한다 Micrometer Meter 유형을 그리고 설명합니다 어떻게 그것들이 ElasticSearch documents를 매핑하는지
+
+마이크로미터 labels 태그는 아래에 중첩됩니다.
+```JSON
+"labels": {
+  "tagKey1": "tagLabel1",
+  "tagKey2": "tagLabel2",
+}
+```
+
+레이블은 다양한 차원에 따라 메트릭을 분류하는데 매우 유용합니다. 
+레이블 개수에 상한선은 없지만, 레이블당 고유 값의 수가 많을수록 메모리 사용량, 인덱스 크기 및 쿼리 속도가 증가할 수 있다는 점에 유의해야합니다. 또한 매핑 폭발을 방지하기 위해 고유 태그 키의 개수를 제한해야 합니다.
+
+측정기 유형에 따라 일부 특정기는 여러 개의 매트릭으로 Elasticsearch에 내보내질 수 있습니다.  
+
+disable_metrics 옵션은 생성도니 필드가 아닌 메트릭의 원래 이름에 적용됩니다.  
+따라서 모든 필드를 비활성화하거나 활성화해야합니다. 개별 필드는 비활성화 할 수 없습니다.  
+
+# 📊 Micrometer → Elastic APM Metric 매핑 정리
+
+## 🧭 1. 개요
+Micrometer에서 생성된 Metric은 Elastic APM을 통해  
+Elasticsearch에 저장될 때 **필드 형태로 변환**된다.
+
+- ⏱ 모든 값은 **CountingMode.STEP 기준 → “구간(delta)” 값**
+- 🏷 tag는 `labels` 필드로 매핑됨
+
+## 📦 2. Meter Type별 매핑
+
+### ⏱ 2.1 Timer
+**설명**: 요청 시간 측정 (가장 많이 사용)
+
+- `{name}.sum.us` 전체 실행 시간 합 (μs)
+- `{name}.count` 실행 횟수
+
+### 🔁 2.2 FunctionTimer
+**설명**: 외부 값 기반 시간 측정
+
+- `{name}.sum.us`
+- `{name}.count`
+
+### 🕒 2.3 LongTaskTimer
+**설명**: 장시간 작업 측정
+
+- `{name}.sum.us` 실행 중 작업 총 시간
+- `{name}.count` 실행 중 작업 수
+
+### 📊 2.4 DistributionSummary
+**설명**: 데이터 크기 측정
+
+- `{name}.sum` 총합
+- `{name}.count` 횟수
+
+### 📈 2.5 Gauge
+**설명**: 현재 상태 값
+
+- `{name}` 현재 값
+
+### ➕ 2.6 Counter
+**설명**: 증가 카운터
+
+- `{name}` 카운트 값 (STEP 기준)
+
+### 🔢 2.7 FunctionCounter
+**설명**: 함수 기반 카운터
+
+- `{name}`
+
+## 🏷 3. Labels (Tag 매핑)
+
+```json
+{
+  "labels": {
+    "tagKey1": "tagValue1",
+    "tagKey2": "tagValue2"
+  }
+}
+```
+
+👉 `.tag("key", "value")` → `labels.key = value`
+
+## 🩺 4. Agent Health Metrics
+
+### 📤 이벤트 상태
+- `agent.events.total` 전송 시도 수
+- `agent.events.dropped` 전송 실패 수
+
+### 📦 큐 상태
+- `agent.events.queue.min_size.pct`
+- `agent.events.queue.max_size.pct`
+
+### 🌐 네트워크
+- `agent.events.requests.count`
+- `agent.events.requests.bytes`
+
+## ⚙️ 5. Agent 리소스 사용량
+
+### 🔥 CPU
+- `agent.background.cpu.total.pct`
+- `agent.background.cpu.overhead.pct`
+
+### 🧠 메모리 / 스레드
+- `agent.background.memory.allocation.bytes`
+- `agent.background.threads.count`
