@@ -1,5 +1,5 @@
 
-# 📡 APM Metrics Guide
+# 🎛️ APM Metrics Guide
 ## 📄 [공식 참고 문서](https://www.elastic.co/docs/reference/apm/agents/java/metrics#metrics-system)
 > 해당 내용은 APM Java agent 내부 문서를 참고했습니다.
 
