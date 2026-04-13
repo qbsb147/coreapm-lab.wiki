@@ -242,55 +242,55 @@ disable_metrics 옵션은 생성도니 필드가 아닌 메트릭의 원래 이�
 
 # 📊 Micrometer → Elastic APM Metric 매핑 정리
 
-## 🧭 1. 개요
+## 🧭 개요
 Micrometer에서 생성된 Metric은 Elastic APM을 통해  
 Elasticsearch에 저장될 때 **필드 형태로 변환**된다.
 
 - ⏱ 모든 값은 **CountingMode.STEP 기준 → “구간(delta)” 값**
 - 🏷 tag는 `labels` 필드로 매핑됨
 
-## 📦 2. Meter Type별 매핑
+## 📦 Meter Type별 매핑
 
-### ⏱ 2.1 Timer
+### ⏱ Timer
 **설명**: 요청 시간 측정 (가장 많이 사용)
 
 - `{name}.sum.us` 전체 실행 시간 합 (μs)
 - `{name}.count` 실행 횟수
 
-### 🔁 2.2 FunctionTimer
+### 🔁 FunctionTimer
 **설명**: 외부 값 기반 시간 측정
 
 - `{name}.sum.us`
 - `{name}.count`
 
-### 🕒 2.3 LongTaskTimer
+### 🕒 LongTaskTimer
 **설명**: 장시간 작업 측정
 
 - `{name}.sum.us` 실행 중 작업 총 시간
 - `{name}.count` 실행 중 작업 수
 
-### 📊 2.4 DistributionSummary
+### 📊 DistributionSummary
 **설명**: 데이터 크기 측정
 
 - `{name}.sum` 총합
 - `{name}.count` 횟수
 
-### 📈 2.5 Gauge
+### 📈 Gauge
 **설명**: 현재 상태 값
 
 - `{name}` 현재 값
 
-### ➕ 2.6 Counter
+### ➕ Counter
 **설명**: 증가 카운터
 
 - `{name}` 카운트 값 (STEP 기준)
 
-### 🔢 2.7 FunctionCounter
+### 🔢 FunctionCounter
 **설명**: 함수 기반 카운터
 
 - `{name}`
 
-## 🏷 3. Labels (Tag 매핑)
+## 🏷 Labels (Tag 매핑)
 
 ```json
 {
@@ -303,7 +303,7 @@ Elasticsearch에 저장될 때 **필드 형태로 변환**된다.
 
 👉 `.tag("key", "value")` → `labels.key = value`
 
-## 🩺 4. Agent Health Metrics
+## 🩺 Agent Health Metrics
 
 ### 📤 이벤트 상태
 - `agent.events.total` 전송 시도 수
@@ -317,7 +317,7 @@ Elasticsearch에 저장될 때 **필드 형태로 변환**된다.
 - `agent.events.requests.count`
 - `agent.events.requests.bytes`
 
-## ⚙️ 5. Agent 리소스 사용량
+## ⚙️ Agent 리소스 사용량
 
 ### 🔥 CPU
 - `agent.background.cpu.total.pct`
