@@ -176,4 +176,72 @@ APM은 JVM 안에서 모든 걸 봅니다.
 
 💡이 어노테이션을 사용하면 어노테이션이 지정된 메서드에 진입할 때 Span이 암묵적으로 생성되고 활성화됩니다. 또한 어노테이션이 지정된 메서드를 나가기 전에 Span이 암묵적으로 종료되고 비활성화됩니다
 
-이어서. .... .
+## @Traced
+현재 활성화된 스팬 또는 트랜잭션의 자식으로 스팬이 생성됩니다.  
+현재 스팬이 없을 경우 트랜잭션이 생성됩니다.  
+
+만약 메서드가 진입점(a transaction)이나 트랜잭션 내의 작업 단위가 될 수도 있는 경우 `@CaptureSpan` 이나 `@CaptureTransaction` 대신에 이 어노테이션을 사용하면 됩니다.  
+- value : span이나 transaction의 이름입니다, 기본값 = ClassName#methodName
+- type : span이나 transaction의 타입입니다, 기본값 = transactions은 request, span은 app
+- subtype : span의 subtype (ex. mysql : DB span), 기본값 = 빈문자열, 트랜잭션을 만들 땐 아무 효과가 없습니다.
+- action : span과 관련된 action 입니다 (ex.query : DB span) . 기본값 = 빈문자열 ,트랜잭션 생성 시 아무 효과 없습니다.
+- discardable : 기본적으로 특정 시나리오에서는 spans이 버려질 수 있습니다. 값을 `false`로 두면 span은 안 버려집니다. 이 속성은 만약 생성된 이벤트가 Transaction인 경우에는 아무 효과가 없습니다.
+
+💡이 어노테이션을 사용하면 span 또는 transaction이 암묵적으로 생성하고 어노테이션이 지정된 메서드에 진입할 때 활성화됩니다. 또한 어노테이션이 지정된 method에 진입할 때 활성화됩니다. 어노테이션이 지정된 메서드를 종료하기 전에 암묵적으로 스팬 또는 트랜잭션이 종료되고 비활성화됩니다.
+
+## Transaction API
+트랜잭션은 모니터링 대상 서비스에서 발생하는 이벤트를 나타내는 agent가 캡처한 데이터이며 여러 span을 논리적 그룹으로 묶습니다. 트랜잭션은 Span 서비스의 첫 번째 span이면 entry span이라고도 합니다.  
+
+Transaction은 Span의 하위 유형입니다. 따라서 이 메서드는 span이 가지고 있는 모든 method를 가지고 있으며 거기에 추가적인 메서드를 가지고 있습니다.  
+
+💡`void end()` 메서드를 호출한 후 다른 메서드를 호출하는 것은 허용되지 않습니다. 오로지 라이프사이클을 제어할 수 있을 때만 사용할 수 있습니다. 예를 들어 span이 다른 스레드에서 종료된다면 `void end()`와 `Transaction setLabel(String key, value) 메서드 사이에 경쟁이 일어난다면 이 라벨을 추가하면 안됩니다.  
+
+ex)
+```java
+Span span = tracer.createSpan("task");
+
+executor.submit(() -> {
+    span.setLabel("step", "A 완료");
+});
+
+executor.submit(() -> {
+    span.end();
+});
+```
+하나의 span를 다른 스레드에서는 `.setLabel()` 또 다른 스레드에서 `.end()`를 각각이 따로 하고 있음, 어떤 스레드가 먼저 실행될 지 모르는 상태 만약 `.end()`가 먼저 실행되고 나서 `.setLabel()`이 실행되면 문제 상황 발생  
+
+## Transaction setName(String name) 
+현재 트랜잭션에서 이름을 재정의합니다. 지원되는 프레임워크의 경우 트랜잭션 이름은 자동으로 결정되며 이 메서드를 사용하여 재정의할 수 있습니다.
+
+## Transaction setType(String type)
+트랜잭션 유형을 설정합니다. 그것들은 request라는 특별한 타입이 있는데 이는 http 요청이 감지될 때 에이전트가 자동으로 생성하는 트랜잭션에 사용된다.  
+ex)  
+```java
+transaction.setType(Transaction.TYPE_REQUEST);
+```
+
+## Transaction setFrameworkName(String frameworkName)
+이 함수는 해당 `service.framework.name` 필드를 수동으로 설정할 수 있는 방법을 제공합니다.  
+지원되는 프레임워크의 경우 프레임워크 이름은 자동으로 결정되며 이 함수를 사용해 재정의할 수 있습니다.  
+null이나 빈 문자열을 입력하면 agent가 이 필드를 생략합니다.  
+
+## Transaction setServiceInfo(String serviceName, String serviceVersion)
+이 트랜잭션 및 하위 스팬에 대한 서비스 이름과 버전을 설정합니다.  
+💡자식 스팬이 이미 생성된 후에 이 메서드를 호출하면 서비스 이름과 버전이 잘 못 될 수 있습니다. 왜냐하면 이미 만들어진 자식 span은 생성 시점의 service 정보를 복사해서 들고 있기 때문입니다. 
+
+## Transaction useServiceInfoForClassLoader(ClassLoader classLoader) 
+지정된 클래스 로더와 지정된 서비스 이름과 버전을 설정하면 이 트랜잭션과 하위 스팬에 적용됩니다.
+💡자식 스팬이 이미 생성된 후에 이 메서드를 호출하면 서비스 이름과 버전이 잘 못 될 수 있습니다. 왜냐하면 이미 만들어진 자식 span은 생성 시점의 service 정보를 복사해서 들고 있기 때문입니다.
+
+## Transaction setLabel(String key, value)
+Label은 트랜잭션, 스팬, 에러에 인덱싱된 정보를 추가하는데 사용됩니다.  
+인덱싱 되었다는 것은 데이터가 Elasticsearch에서 검색 및 집계 가능하다는 것을 의미합니다.  
+여러 개의 Label은 서로 다른 키-값 쌍으로 정의할 수 있습니다.  
+- Elasticsearch의 type : object
+- Elasticsearch의 field : labels  
+Lable 값은 String, boolean 또는 nubmer일 수 있습니다. 특정 키에 대한 label은 Elasticsearch에서 동일한 위치에 저장되므로 특정 키의 모든 레이블 값은 동일한 데이터 형식을 가져야 합니다. 키당 여러 데이터 형식을 사용하면 예외가 발생합니다.(ex. {foo: bar}, {foo: 42})
+
+💡 사용자가 지정하는 label을 너무 많이 정의하지 마십시요 인덱스에 고유 필드를 너무 많이 정의하면 매핑이 폭발적으로 증가할 수 있습니다.  
+📓 label은 인덱스의 필드로 생성됩니다. 따라서 label를 계속 생성하면 매핑되는 필드 구조가 계속해서 늘어나기 때문에 노드(JVM) "필드 정보"를 계속 드는 메모리 사용량이 늘어나게 되며 스키마가 계속 커지게 됩니다.   
+
+... 이어서 ... 
