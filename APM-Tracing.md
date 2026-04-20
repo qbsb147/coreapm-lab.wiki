@@ -38,18 +38,6 @@ Span span = ElasticApm.currentSpan();
 
 💡Tip : ElasticApm.startTransaction()를 호출해서 생성된 Transactions은 이 메서드를 호출할 수 없습니다.
 
-## Span currentSpan()
-현재 활성화된 Span 또는 Transaction를 반환합니다.  
-현재 span이 없는 경우 이 메서드는 아무 작업도 하지 않는 span를 반환합니다.  
-아무 작업도 하지 않는 span를 반환하더라도 예외를 잡을 수 있습니다. 이러한 예외는 span이나 transaction으로 연결되지 않습니다.  
-```java
-import co.elastic.apm.api.ElasticApm;
-import co.elastic.apm.api.Span;
-
-Span span = ElasticApm.currentSpan();
-```
-💡Tip : startSpan()이나 startSpan(String, String, String)를 호울하여 생성한 Span은 이 메서드를 호출할 수 없습니다.  
-
 ## Transaction startTransaction()
 이 메서드는 custom transaction를 만들어서 사용할 수 있습니다.  
 참고로 agent는 애플리케이션이 HTTP 요청을 수신할 때마다 이를 자동으로 수행합니다.  
